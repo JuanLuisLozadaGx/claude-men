@@ -21,6 +21,9 @@ datasets/
 # Generated UI files (built from viewer-template.html)
 src/ui/viewer.html
 
+# Generated plugin artifacts (built from src/)
+plugin/scripts/*.cjs
+
 # Local MCP server config (for development only)
 .mcp.json
 .cursor/
@@ -31,3 +34,18 @@ src/ui/viewer.html
 # Prevent other malformed path directories
 http*/
 https*/
+
+# BMAD workflow files (local development only)
+_bmad/
+_bmad-output/
+.claude/commands/bmad-*.md
+
+# Keep folder for work-in-progress documentation
+keep/
+
+# Claude-generated context files (environment-specific, never sync)
+**/CLAUDE.md
+CLAUDE.md
+
+# Local utility scripts (not part of codebase)
+scripts/clear-pending-queue.ts
