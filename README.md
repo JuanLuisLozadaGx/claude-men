@@ -237,6 +237,16 @@ See **[Beta Features Documentation](https://docs.claude-mem.ai/beta-features)** 
 - **SQLite 3**: For persistent storage (bundled)
 
 ---
+### Windows Setup Notes
+
+If you see an error likes:
+
+```powershell
+npm : The term 'npm' is not recognized as the name of a cmdlet
+
+```powershell
+
+---
 
 ## Configuration
 
