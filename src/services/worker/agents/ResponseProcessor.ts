@@ -74,6 +74,11 @@ export async function processAgentResponse(
     throw new Error('Cannot store observations: memorySessionId not yet captured');
   }
 
+  // CRITICAL FIX (Issue #846): Ensure memory_session_id is registered in sdk_sessions
+  // BEFORE attempting to store observations. This prevents FK constraint failures
+  // when the SDK generates a new memory_session_id after worker restart.
+  sessionStore.ensureMemorySessionIdRegistered(session.sessionDbId, session.memorySessionId);
+
   // Log pre-storage with session ID chain for verification
   logger.info('DB', `STORING | sessionDbId=${session.sessionDbId} | memorySessionId=${session.memorySessionId} | obsCount=${observations.length} | hasSummary=${!!summaryForStore}`, {
     sessionId: session.sessionDbId,
