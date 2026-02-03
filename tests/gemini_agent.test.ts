@@ -95,7 +95,8 @@ describe('GeminiAgent', () => {
       storeObservation: mockStoreObservation,
       storeObservations: mockStoreObservations, // Required by ResponseProcessor.ts
       storeSummary: mockStoreSummary,
-      markSessionCompleted: mockMarkSessionCompleted
+      markSessionCompleted: mockMarkSessionCompleted,
+      getSessionById: mock(() => ({ memory_session_id: 'mem-session-123' })) // Required by ResponseProcessor.ts for FK fix
     };
 
     const mockChromaSync = {
