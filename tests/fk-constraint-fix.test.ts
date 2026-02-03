@@ -12,15 +12,14 @@
 
 import { describe, it, expect, beforeEach, afterEach } from 'bun:test';
 import { SessionStore } from '../src/services/sqlite/SessionStore.js';
-import { Database } from 'bun:sqlite';
 
 describe('FK Constraint Fix (Issue #846)', () => {
   let store: SessionStore;
   let testDbPath: string;
 
   beforeEach(() => {
-    // Use unique temp database for each test
-    testDbPath = `/tmp/test-fk-fix-${Date.now()}.db`;
+    // Use unique temp database for each test (randomUUID prevents collision in parallel runs)
+    testDbPath = `/tmp/test-fk-fix-${crypto.randomUUID()}.db`;
     store = new SessionStore(testDbPath);
   });
 
