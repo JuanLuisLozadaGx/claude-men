@@ -631,18 +631,11 @@ describe('ResponseProcessor', () => {
   });
 
   describe('error handling', () => {
-    it('should throw error if memorySessionId is missing from both database and session', async () => {
+    it('should throw error if memorySessionId is missing from session', async () => {
       const session = createMockSession({
-        memorySessionId: null, // Missing memory session ID in-memory
+        memorySessionId: null, // Missing memory session ID
       });
       const responseText = '<observation><type>discovery</type></observation>';
-
-      // Mock getSessionById to return session with NULL memory_session_id (simulating DB state)
-      (mockDbManager.getSessionStore as any) = () => ({
-        storeObservations: mockStoreObservations,
-        ensureMemorySessionIdRegistered: mock(() => {}),
-        getSessionById: mock(() => ({ memory_session_id: null })),  // DB also has NULL
-      });
 
       await expect(
         processAgentResponse(
@@ -655,7 +648,7 @@ describe('ResponseProcessor', () => {
           null,
           'TestAgent'
         )
-      ).rejects.toThrow('Cannot store observations: no memorySessionId available (neither in database nor in-memory)');
+      ).rejects.toThrow('Cannot store observations: memorySessionId not yet captured');
     });
   });
 });
